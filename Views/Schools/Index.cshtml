@@ -1,0 +1,120 @@
+﻿@{
+    ViewData["Title"] = "لوحة تحكم المدرسة";
+}
+
+<style>
+    :root {
+        --school-main: #0f172a; /* كحلي رسمي جداً */
+        --urgent-red: #ef4444;
+    }
+
+    .school-stat-card {
+        border: none;
+        border-radius: 12px;
+        background: white;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        padding: 20px;
+        transition: 0.3s;
+    }
+
+    .alert-timer {
+        background-color: #fff1f2;
+        border-right: 4px solid var(--urgent-red);
+        color: #991b1b;
+        padding: 10px 15px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+    }
+</style>
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark">الإدارة المدرسية - <span class="text-primary">مدرسة الأمل الثانوية</span></h2>
+            <p class="text-muted">نظام متابعة الشكاوى والطلبات الرسمية</p>
+        </div>
+        <a asp-action="CreateRequestToMinistry" class="btn btn-danger px-4 py-2 shadow-sm">
+            <i class="bi bi-send-plus me-2"></i> طلب نواقص للوزارة
+        </a>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="school-stat-card border-bottom border-primary border-4">
+                <small class="text-muted fw-bold">إجمالي شكاوى أولياء الأمور</small>
+                <h2 class="fw-bold mt-2">145</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="school-stat-card border-bottom border-danger border-4">
+                <small class="text-muted fw-bold text-danger">تجاوزت الـ 72 ساعة (تحتاج رد فوري)</small>
+                <h2 class="fw-bold mt-2 text-danger">3</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="school-stat-card border-bottom border-warning border-4">
+                <small class="text-muted fw-bold">طلبات المدرسة لدى الوزارة</small>
+                <h2 class="fw-bold mt-2">5</h2>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="school-stat-card border-bottom border-success border-4">
+                <small class="text-muted fw-bold text-success">شكاوى تم إغلاقها</small>
+                <h2 class="fw-bold mt-2 text-success">120</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4">
+        <div class="card-header bg-white py-3">
+            <h5 class="mb-0 fw-bold"><i class="bi bi-inbox text-primary me-2"></i>الشكاوى الواردة من أولياء الأمور</h5>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th>ولي الأمر</th>
+                        <th>اسم الطالب</th>
+                        <th>الموضوع</th>
+                        <th>تاريخ الإرسال</th>
+                        <th>الوقت المتبقي للرد</th>
+                        <th>الحالة</th>
+                        <th>الإجراء</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>أحمد محمد علي</td>
+                        <td>خالد أحمد</td>
+                        <td>تأخر استلام الكتب</td>
+                        <td>2026/01/01</td>
+                        <td>
+                            <div class="alert-timer">
+                                <i class="bi bi-clock-history me-1"></i> بقي 12 ساعة
+                            </div>
+                        </td>
+                        <td><span class="badge bg-warning text-dark">قيد الانتظار</span></td>
+                        <td>
+                            <a href="#" class="btn btn-sm btn-outline-primary px-3">فتح والرد</a>
+                        </td>
+                    </tr>
+                    <tr class="table-danger">
+                        <td>سارة محمود</td>
+                        <td>ليان يوسف</td>
+                        <td>سوء معاملة</td>
+                        <td>2025/12/30</td>
+                        <td>
+                            <div class="text-danger fw-bold">
+                                <i class="bi bi-exclamation-octagon-fill me-1"></i> مهلة منتهية (سيتم التصعيد)
+                            </div>
+                        </td>
+                        <td><span class="badge bg-danger">متأخرة</span></td>
+                        <td>
+                            <a href="#" class="btn btn-sm btn-danger px-3">رد عاجل</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

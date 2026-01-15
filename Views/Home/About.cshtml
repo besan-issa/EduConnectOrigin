@@ -1,0 +1,65 @@
+﻿@{
+    ViewData["Title"] = "عن المنصة";
+}
+
+<style>
+    /* قسم الخلفية العصرية */
+    .about-hero {
+        background: linear-gradient(rgba(30, 41, 59, 0.85), rgba(30, 41, 59, 0.85)), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1471&q=80');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed; /* يعطي تأثير حركي جميل عند السكرول */
+        height: 400px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        border-radius: 0 0 50px 50px; /* انحناء في الأسفل ليعطي شكل عصري */
+        margin-bottom: 50px;
+    }
+
+    .glass-card {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    }
+</style>
+
+<div class="about-hero shadow-lg">
+    <div class="container text-center">
+        <div class="glass-card mx-auto" style="max-width: 800px;">
+            <h1 class="fw-bold mb-3 display-4">عن EduConnect</h1>
+            <p class="fs-5 opacity-90">مستقبل التواصل التعليمي الرقمي في ليبيا</p>
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+            <h2 class="fw-bold text-navy mb-4" style="color: #1e293b;">رؤيتنا</h2>
+            <p class="text-muted lh-lg fs-5">
+                نحن في **إيدو كونكت** نسعى لبناء جسور الثقة بين البيت والمدرسة. من خلال توظيف أحدث التقنيات الرقمية، نمنح أولياء الأمور صوتاً مسموعاً وإمكانية متابعة دقيقة لرحلة أبنائهم التعليمية، مما يضمن بيئة تربوية متطورة ومستقرة.
+            </p>
+            <div class="mt-4">
+                <div class="d-flex align-items-center mb-3">
+                    <i class="bi bi-check-circle-fill text-primary me-3 fs-4"></i>
+                    <span class="fw-bold">سرية تامة لبياناتك</span>
+                </div>
+                <div class="d-flex align-items-center mb-3">
+                    <i class="bi bi-check-circle-fill text-primary me-3 fs-4"></i>
+                    <span class="fw-bold">سرعة في إيصال الملاحظات</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <img src="~/images/imageaboutus.png"
+                 alt="التعليم الرقمي"
+                 class="img-fluid rounded-5 shadow-lg"
+                 asp-append-version="true">
+        </div>
+    </div>
+</div>

@@ -1,0 +1,263 @@
+﻿@{
+    ViewData["Title"] = "الرئيسية";
+}
+
+<style>
+    :root {
+        --dashboard-dark: #1e293b;
+        --accent-blue: #3b82f6;
+    }
+
+    /* --- تنسيقات الهيرو والسكشنات --- */
+    .hero-wrapper {
+        position: relative;
+        height: 80vh;
+        min-height: 500px;
+        background: url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        margin-top: -24px;
+    }
+
+    .hero-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to right, rgba(30, 41, 59, 0.9), rgba(30, 41, 59, 0.4));
+        z-index: 1;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        max-width: 800px;
+        padding: 0 20px;
+    }
+
+    .section-padding {
+        padding: 80px 0;
+    }
+
+    .text-primary-custom {
+        color: var(--dashboard-dark) !important;
+    }
+
+    /* --- تنسيقات الأزرار والبطاقات --- */
+    .btn-dashboard-primary {
+        background-color: var(--dashboard-dark);
+        color: white;
+        border: none;
+        transition: 0.3s;
+    }
+
+        .btn-dashboard-primary:hover {
+            background-color: #334155;
+            color: white;
+        }
+
+    .btn-dashboard-outline {
+        border: 2px solid var(--dashboard-dark);
+        color: var(--dashboard-dark);
+        transition: 0.3s;
+    }
+
+        .btn-dashboard-outline:hover {
+            background-color: var(--dashboard-dark);
+            color: white;
+        }
+
+    .transition-card {
+        transition: all 0.3s ease;
+        border: 1px solid transparent !important;
+        border-radius: 20px;
+    }
+
+        .transition-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+            border-color: var(--accent-blue) !important;
+        }
+
+    .step-number {
+        font-weight: 900;
+        font-size: 1.5rem;
+        color: #dee2e6;
+        text-align: right;
+    }
+
+    .feature-icon-circle {
+        width: 80px;
+        height: 80px;
+        background: #f0f7ff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        margin-bottom: 20px;
+        transition: 0.3s;
+    }
+
+    .transition-card:hover .feature-icon-circle {
+        background: var(--dashboard-dark);
+        color: white !important;
+    }
+
+        .transition-card:hover .feature-icon-circle i {
+            color: white !important;
+        }
+</style>
+
+@if (!User.Identity.IsAuthenticated)
+{
+    <section id="hero" class="hero-wrapper">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="display-3 fw-bold mb-4">مستقبل التواصل <br> التعليمي بين يديك</h1>
+            <p class="fs-5 mb-5 opacity-90">انضم إلى EduConnect اليوم، المنصة الأسرع والأكثر أماناً لمتابعة المسيرة التعليمية لأبنائك.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-primary btn-lg rounded-pill px-5">ابدأ الآن</a>
+                <a href="#about" class="btn btn-outline-light btn-lg rounded-pill px-5">اكتشف المزيد</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding bg-white">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill fw-bold mb-3">تعرف علينا</span>
+                    <h2 class="display-4 fw-bold text-primary-custom mb-4">مَن <span class="text-primary">نحنُ؟</span></h2>
+                    <p class="text-muted fs-5 lh-base mb-4">
+                        نحن في <span class="fw-bold">EduConnect</span> نمثل الثورة الرقمية في التواصل التربوي. صُممت منصتنا لتكون الصوت المسموع لكل ولي أمر، والجسر المتين الذي يربط الأسرة بالمدرسة والوزارة.
+                    </p>
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <div class="p-3 border-start border-primary border-4 bg-light rounded">
+                                <h6 class="fw-bold mb-1">رؤيتنا</h6>
+                                <p class="small text-muted mb-0">تمكين أولياء الأمور من المشاركة الفعالة.</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="p-3 border-start border-primary border-4 bg-light rounded">
+                                <h6 class="fw-bold mb-1">رسالتنا</h6>
+                                <p class="small text-muted mb-0">تحقيق أعلى معايير الاستجابة والمساءلة.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="img-fluid rounded-4 shadow-lg" alt="Education">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="section-padding bg-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold text-primary-custom">كيف تبدأ مع <span class="text-primary">EduConnect</span>؟</h2>
+                <p class="text-muted">ثلاث خطوات بسيطة لتبدأ رحلتك معنا</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm p-4 text-center transition-card">
+                        <div class="step-number">01</div>
+                        <div class="feature-icon-circle mx-auto"><i class="bi bi-person-plus fs-2 text-primary"></i></div>
+                        <h5 class="fw-bold">أنشئ حسابك</h5>
+                        <p class="text-muted small">سجل بياناتك كولي أمر بسهولة عبر بوابة التسجيل.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm p-4 text-center transition-card">
+                        <div class="step-number">02</div>
+                        <div class="feature-icon-circle mx-auto"><i class="bi bi-mortarboard fs-2 text-primary"></i></div>
+                        <h5 class="fw-bold">أضف أبناءك</h5>
+                        <p class="text-muted small">اربط حسابات أبنائك باستخدام أرقام هوياتهم الرسمية.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card h-100 border-0 shadow-sm p-4 text-center transition-card">
+                        <div class="step-number">03</div>
+                        <div class="feature-icon-circle mx-auto"><i class="bi bi-chat-dots fs-2 text-primary"></i></div>
+                        <h5 class="fw-bold">تواصل وتابع</h5>
+                        <p class="text-muted small">قدم البلاغات وتابع التنبيهات والردود بشكل مباشر.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+else
+{
+    <div class="container-fluid py-4">
+        <div class="mb-4">
+            <h2 class="fw-bold text-primary-custom">لوحة التحكم</h2>
+            <p class="text-muted">مرحباً بك مجدداً في EduConnect</p>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm p-3 h-100" style="border-radius: 15px; border-right: 5px solid var(--dashboard-dark) !important;">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <h6 class="text-muted mb-0 small">أبنائي الطلاب</h6>
+                            <h3 class="fw-bold mb-0">@(ViewBag.StudentCount ?? 0)</h3>
+                        </div>
+                        <div class="bg-light p-3 rounded-3 text-primary-custom"><i class="bi bi-people fs-3"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm p-3 h-100" style="border-radius: 15px; border-right: 5px solid #ffc107 !important;">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <h6 class="text-muted mb-0 small">شكاوى نشطة</h6>
+                            <h3 class="fw-bold mb-0">@(ViewBag.ActiveComplaints ?? 0)</h3>
+                        </div>
+                        <div class="bg-warning bg-opacity-10 p-3 rounded-3 text-warning"><i class="bi bi-exclamation-triangle fs-3"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm p-3 h-100" style="border-radius: 15px; border-right: 5px solid #198754 !important;">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <div>
+                            <h6 class="text-muted mb-0 small">شكاوى تم حلها</h6>
+                            <h3 class="fw-bold mb-0">@(ViewBag.SolvedComplaints ?? 0)</h3>
+                        </div>
+                        <div class="bg-success bg-opacity-10 p-3 rounded-3 text-success"><i class="bi bi-check2-circle fs-3"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm p-4" style="border-radius: 20px;">
+                    <h5 class="fw-bold mb-4 text-primary-custom"><i class="bi bi-lightning-charge me-2"></i>وصول سريع</h5>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <a asp-controller="Complaints" asp-action="Create" class="btn btn-dashboard-primary p-3 d-flex align-items-center justify-content-between w-100 shadow-sm" style="border-radius: 12px;">
+                                <span class="fw-bold">تقديم شكوى جديدة</span>
+                                <i class="bi bi-plus-circle fs-5"></i>
+                            </a>
+                        </div>
+                        <div class="col-md-6">
+                            <a asp-controller="Students" asp-action="Index" class="btn btn-dashboard-outline p-3 d-flex align-items-center justify-content-between w-100 shadow-sm" style="border-radius: 12px;">
+                                <span class="fw-bold">عرض قائمة الأبناء</span>
+                                <i class="bi bi-person-lines-fill fs-5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

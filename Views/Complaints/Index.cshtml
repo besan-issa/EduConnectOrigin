@@ -1,0 +1,71 @@
+﻿@model IEnumerable<EduConnectOrigin.Models.Complaint>
+
+@{
+    ViewData["Title"] = "شكاويّ";
+    var primaryColor = "#1e293b";
+}
+
+<div class="container mt-5" dir="rtl">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold" style="color: @primaryColor;">📋 قائمة شكاويّ المقدمة</h2>
+        <a asp-action="Create" class="btn btn-primary px-4 shadow-sm" style="background-color: @primaryColor; border-radius: 10px;">
+            <i class="bi bi-plus-lg ms-1"></i> تقديم شكوى جديدة
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0" style="border-radius: 15px;">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 text-end">
+                <thead class="text-white" style="background-color: @primaryColor;">
+                    <tr>
+                        <th class="py-3">العنوان</th>
+                        <th class="py-3">الطالب</th>
+                        <th class="py-3">المدرسة</th>
+                        <th class="py-3">التاريخ</th>
+                        <th class="py-3">الحالة</th>
+                        <th class="py-3 text-center">إجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold">@item.Title</td>
+                            <td>@item.Student.FullName</td>
+                            <td>@item.School.Name</td>
+                            <td>@item.CreatedAt.ToString("yyyy/MM/dd")</td>
+                            <td>
+                                @if (item.Status == "New")
+                                {
+                                    <span class="badge bg-info text-dark">جديدة</span>
+                                }
+                                else if (item.Status == "InProgress")
+                                {
+                                    <span class="badge bg-warning text-dark">قيد المعالجة</span>
+                                }
+                                else if (item.Status == "Resolved")
+                                {
+                                    <span class="badge bg-success">تم الحل</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">@item.Status</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary ms-1">التفاصيل</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">حذف</a>
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-5 text-muted">لا توجد شكاوى مقدمة حالياً.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

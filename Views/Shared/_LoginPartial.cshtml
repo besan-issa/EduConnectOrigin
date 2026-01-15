@@ -1,0 +1,42 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using EduConnectOrigin.Models
+@inject SignInManager<ApplicationUser> SignInManager
+@inject UserManager<ApplicationUser> UserManager
+
+<ul class="navbar-nav pe-0 align-items-center">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-dark fw-bold d-flex align-items-center" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown">
+                <i class="bi bi-person-circle me-2 ms-2 text-primary" style="font-size: 1.2rem;"></i>
+                @UserManager.GetUserName(User)
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2 text-end" aria-labelledby="userDropdown">
+                <li><a class="dropdown-item" asp-area="Identity" asp-page="/Account/Manage/Index">ملفي الشخصي</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li>
+                    <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index", "Home", new { area = "" })">
+                        <button type="submit" class="dropdown-item text-danger">تسجيل الخروج</button>
+                    </form>
+                </li>
+            </ul>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="btn btn-outline-primary rounded-pill px-4 ms-2 shadow-sm fw-bold"
+               asp-area="Identity" asp-page="/Account/Register"
+               style="color:  #334155; border: 2px solid  #334155; transition: 0.3s;">
+                إنشاء حساب
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="btn btn-primary rounded-pill px-4 shadow-sm fw-bold"
+               asp-area="Identity" asp-page="/Account/Login"
+               style="background-color:  #334155 !important; border: none; transition: 0.3s;">
+                تسجيل الدخول
+            </a>
+        </li>
+    }
+</ul>

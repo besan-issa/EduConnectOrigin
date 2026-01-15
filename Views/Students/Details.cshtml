@@ -1,0 +1,76 @@
+﻿@model EduConnectOrigin.Models.Student
+
+@{
+    ViewData["Title"] = "تفاصيل الطالب";
+}
+
+<div class="container-fluid py-4">
+    <div class="mb-4">
+        <a asp-action="Index" class="text-decoration-none text-muted small">
+            <i class="bi bi-arrow-right me-1"></i> العودة لقائمة الأبناء
+        </a>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm" style="border-radius: 20px; overflow: hidden;">
+                <div class="p-5 text-white text-center" style="background-color: #1e293b;">
+                    <div class="mb-3">
+                        <div class="bg-white d-inline-flex align-items-center justify-content-center rounded-circle shadow" style="width: 100px; height: 100px;">
+                            <i class="bi bi-person-fill text-navy" style="font-size: 3.5rem; color: #1e293b;"></i>
+                        </div>
+                    </div>
+                    <h3 class="fw-bold mb-1">@Model.FullName</h3>
+                    <span class="badge bg-light text-dark rounded-pill px-3">طالب مسجل</span>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded-3 bg-light">
+                                <label class="text-muted d-block small mb-1">المدرسة المنتسب لها</label>
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-building text-navy me-2" style="color: #1e293b;"></i>
+                                    <span class="fw-bold">@Model.School?.Name</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded-3 bg-light">
+                                <label class="text-muted d-block small mb-1">حالة الملف الشخصي</label>
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-check-circle-fill text-success me-2"></i>
+                                    <span class="fw-bold">مكتمل ونشط</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12 mt-4">
+                            <h6 class="fw-bold mb-3" style="color: #1e293b;">النشاط الأخير</h6>
+                            <div class="alert border-0 shadow-none mb-0" style="background-color: #f1f5f9; border-radius: 15px;">
+                                <div class="d-flex align-items-center">
+                                    <i class="bi bi-info-circle-fill text-navy me-3 fs-4" style="color: #1e293b;"></i>
+                                    <div>
+                                        <p class="mb-0 small">لم يتم تسجيل أي شكاوى قانونية لهذا الطالب في الـ 30 يوم الأخيرة.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-3 mt-5 pt-4 border-top">
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-navy px-4 py-2" style="background-color: #1e293b; color: white; border-radius: 10px;">
+                            <i class="bi bi-pencil-square me-2"></i> تعديل البيانات
+                        </a>
+                        <a asp-controller="Complaints" asp-action="Create" class="btn btn-outline-navy px-4 py-2" style="border: 1px solid #1e293b; color: #1e293b; border-radius: 10px;">
+                            <i class="bi bi-plus-circle me-2"></i> تقديم شكوى للطالب
+                        </a>
+                      
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

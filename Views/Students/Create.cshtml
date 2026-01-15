@@ -1,0 +1,41 @@
+﻿@model EduConnectOrigin.Models.Student
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<ApplicationUser> UserManager
+
+<div class="container mt-5" dir="rtl">
+    <div class="row justify-content-center text-end">
+        <div class="col-md-6">
+            <div class="card shadow border-0">
+                <div class="card-header py-3 text-center" style="background-color: #1e293b; color: white;">
+                    <h5 class="mb-0 fw-bold">تسجيل طالب جديد</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create">
+                        <input type="hidden" name="ParentId" value="@UserManager.GetUserId(User)" />
+
+                        <div class="mb-3">
+                            <label class="fw-bold mb-2">اسم الطالب كاملاً</label>
+                            <input asp-for="FullName" class="form-control rounded-pill px-3" placeholder="أدخل اسم الطالب" />
+                            <span asp-validation-for="FullName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="fw-bold mb-2">المدرسة التابع لها</label>
+                            <select asp-for="SchoolId" class="form-select rounded-pill px-3" asp-items="ViewBag.SchoolId">
+                                <option value="">-- اختر مدرسة --</option>
+                            </select>
+                            <span asp-validation-for="SchoolId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-lg shadow-sm text-white py-3 fw-bold"
+                                    style="background-color: #1e293b; border-radius: 12px; transition: all 0.3s ease;">
+                                تأكيد التسجيل
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,94 @@
+﻿@model EduConnectOrigin.Models.Complaint
+
+@{
+    ViewData["Title"] = "تقديم شكوى جديدة";
+}
+
+<div class="container mt-5" dir="rtl">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm" style="border-radius: 15px; border: none;">
+                <div class="card-header text-white text-center py-3" style="background-color: #1e293b; border-radius: 15px 15px 0 0;">
+                    <h4 class="mb-0">نموذج تقديم شكوى جديدة</h4>
+                </div>
+                <div class="card-body p-4 text-end">
+
+                    <form asp-action="Create" enctype="multipart/form-data">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">الطالب المعني</label>
+                            <select asp-for="StudentId" id="StudentSelect" class="form-select" asp-items="ViewBag.StudentId">
+                                <option value="">-- اختر الابن/الابنة --</option>
+                            </select>
+                            <span asp-validation-for="StudentId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-muted">المدرسة المعنية</label>
+                            <input type="text" id="SchoolNameDisplay" class="form-control bg-light" readonly placeholder="ستظهر المدرسة تلقائياً" />
+                            <input type="hidden" asp-for="SchoolId" id="SchoolIdHidden" />
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">تصنيف الشكوى</label>
+                            <select asp-for="CategoryId" class="form-select" asp-items="ViewBag.CategoryId">
+                                <option value="">-- اختر نوع الشكوى --</option>
+                            </select>
+                            <span asp-validation-for="CategoryId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">عنوان الشكوى</label>
+                            <input asp-for="Title" class="form-control" placeholder="اكتب عنواناً ملخصاً" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">تفاصيل الشكوى</label>
+                            <textarea asp-for="Description" class="form-control" rows="4" placeholder="اشرح المشكلة هنا..."></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">إرفاق صور (اختياري)</label>
+                            <input type="file" name="attachments" multiple class="form-control" />
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn text-white" style="background-color: #1e293b;">إرسال الشكوى</button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">إلغاء</a>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#StudentSelect').on('change', function () {
+                var studentId = $(this).val();
+                if (studentId) {
+                    $.getJSON('/Complaints/GetSchoolByStudent', { studentId: studentId }, function (data) {
+                        if (data) {
+                            $('#SchoolNameDisplay').val(data.schoolName);
+                            $('#SchoolIdHidden').val(data.schoolId);
+                        }
+                    });
+                } else {
+                    $('#SchoolNameDisplay').val('');
+                    $('#SchoolIdHidden').val('');
+                }
+            });
+        });
+    </script>
+}

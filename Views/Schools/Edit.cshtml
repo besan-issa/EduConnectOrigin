@@ -1,0 +1,48 @@
+﻿@model EduConnectOrigin.Models.School
+
+<div class="container mt-5" dir="rtl">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-end">
+            <div class="card shadow-sm border-0">
+                <div class="card-header py-3 text-center" style="background-color: #334155; color: white; border-radius: 12px 12px 0 0;">
+                    <h5 class="mb-0 fw-bold">تعديل بيانات المدرسة</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        <input type="hidden" asp-for="Id" />
+
+                        <div class="form-group mb-3">
+                            <label class="fw-bold mb-2">اسم المدرسة</label>
+                            <input asp-for="Name" class="form-control rounded-pill px-3" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="fw-bold mb-2">العنوان</label>
+                            <input asp-for="Address" class="form-control rounded-pill px-3" />
+                            <span asp-validation-for="Address" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            <label class="fw-bold mb-2">رقم الهاتف</label>
+                            <input asp-for="PhoneNumber" class="form-control rounded-pill px-3" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary py-2 rounded-pill fw-bold">حفظ التغييرات</button>
+                            <a asp-action="Index" class="btn btn-light py-2 rounded-pill border">إلغاء</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

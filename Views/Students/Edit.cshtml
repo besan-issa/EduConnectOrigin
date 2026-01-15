@@ -1,0 +1,72 @@
+﻿@model EduConnectOrigin.Models.Student
+
+@{
+    ViewData["Title"] = "تعديل بيانات الطالب";
+}
+
+<div class="container-fluid py-4">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index" class="text-navy text-decoration-none">أبنائي الطلاب</a></li>
+            <li class="breadcrumb-item active" aria-current="page">تعديل بيانات (@Model.FullName)</li>
+        </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm" style="border-radius: 20px;">
+                <div class="card-header border-0 p-4 text-center" style="background-color: #1e293b; border-radius: 20px 20px 0 0;">
+                    <div class="bg-white bg-opacity-10 d-inline-flex align-items-center justify-content-center rounded-circle mb-3" style="width: 60px; height: 60px;">
+                        <i class="bi bi-pencil-square text-white fs-3"></i>
+                    </div>
+                    <h4 class="text-white fw-bold mb-0">تحديث معلومات الطالب</h4>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <form asp-action="Edit">
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                        <input type="hidden" asp-for="Id" />
+                        <input type="hidden" asp-for="ParentId" />
+
+                        <div class="mb-4">
+                            <label asp-for="FullName" class="form-label fw-bold text-navy small">اسم الطالب الرباعي</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="bi bi-person"></i></span>
+                                <input asp-for="FullName" class="form-control border-start-0 bg-light py-2" placeholder="أدخل الاسم الكامل" style="border-radius: 0 8px 8px 0;" />
+                            </div>
+                            <span asp-validation-for="FullName" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="SchoolId" class="form-label fw-bold text-navy small">المدرسة الحالية</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="bi bi-building"></i></span>
+                                <select asp-for="SchoolId" class="form-select border-start-0 bg-light py-2" asp-items="ViewBag.SchoolId" style="border-radius: 0 8px 8px 0;"></select>
+                            </div>
+                            <span asp-validation-for="SchoolId" class="text-danger small"></span>
+                        </div>
+
+                        <div class="alert alert-warning border-0 small d-flex align-items-center" style="border-radius: 12px; background-color: #fff8eb;">
+                            <i class="bi bi-info-circle-fill me-2 fs-5"></i>
+                            تأكد من مطابقة الاسم لما هو مسجل في السجلات المدرسية لضمان قبول الشكاوى.
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-5 pt-3 border-top">
+                            <a asp-action="Index" class="btn btn-outline-secondary px-4 py-2" style="border-radius: 10px;">إلغاء</a>
+                            <button type="submit" class="btn btn-navy px-5 py-2 shadow-sm" style="background-color: #1e293b; color: white; border-radius: 10px;">
+                                <i class="bi bi-check-lg me-2"></i> حفظ التغييرات
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

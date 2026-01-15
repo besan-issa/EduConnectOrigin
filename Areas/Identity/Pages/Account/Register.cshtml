@@ -1,0 +1,86 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "إنشاء حساب جديد";
+    Layout = "/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .register-card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    }
+
+    .register-header {
+        background-color:  #1e293b; /* لون أزرق لتمييز التسجيل عن الدخول */
+        color: white;
+        padding: 30px;
+        text-align: center;
+        border-radius: 20px 20px 0 0;
+    }
+
+    .btn-register {
+        background-color: #1e293b;
+        color: white;
+        border-radius: 10px;
+        padding: 12px;
+        border: none;
+        font-weight: 600;
+    }
+</style>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card register-card">
+                <div class="register-header">
+                    <i class="bi bi-person-plus fs-1"></i>
+                    <h3 class="fw-bold mt-2">انضم إلينا</h3>
+                    <p class="mb-0 opacity-75">أنشئ حسابك لتبدأ في استخدام خدماتنا التعليمية</p>
+                </div>
+                <div class="card-body p-4 p-lg-5">
+                    <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3" role="alert"></div>
+
+                        <div class="row g-3">
+                            <div class="col-md-12">
+                                <div class="form-floating mb-3">
+                                    <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                                    <label asp-for="Input.Email">البريد الإلكتروني</label>
+                                    <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
+                                    <label asp-for="Input.Password">كلمة المرور</label>
+                                    <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-floating mb-3">
+                                    <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
+                                    <label asp-for="Input.ConfirmPassword">تأكيد كلمة المرور</label>
+                                    <span asp-validation-for="Input.ConfirmPassword" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button id="registerSubmit" type="submit" class="w-100 btn btn-register mt-3 mb-3">إنشاء الحساب</button>
+
+                        <div class="text-center">
+                            <p class="small text-muted">لديك حساب بالفعل؟ <a asp-page="./Login" class="text-primary fw-bold text-decoration-none">سجل دخولك من هنا</a></p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
